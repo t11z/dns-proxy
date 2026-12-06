@@ -44,7 +44,7 @@
         <a class="caps" href="#configure">Configure</a>
         <a class="caps" href="#dynamic">Dynamic IPs</a>
         <a class="caps" href="#security">Security</a>
-        <a class="caps keep" href="https://github.com/nullthrone/dns-proxy">Source</a>
+        <a class="caps keep" href="https://github.com/t11z/dns-proxy">Source</a>
       </nav>
     </div>
   </div>
@@ -55,8 +55,8 @@
       <h1>A DNS proxy. Nothing more.</h1>
       <p class="lead">Plain DNS, DNS over TLS and DNS over HTTPS in. Only encrypted DNS out. Every listener is closed until you name who may use it.</p>
       <div class="actions">
-        <a class="btn btn-accent" href="https://github.com/nullthrone/dns-proxy/releases/latest">Download</a>
-        <a class="btn btn-outline-inverse" href="https://github.com/nullthrone/dns-proxy">Read the source</a>
+        <a class="btn btn-accent" href="https://github.com/t11z/dns-proxy/releases/latest">Download</a>
+        <a class="btn btn-outline-inverse" href="https://github.com/t11z/dns-proxy">Read the source</a>
       </div>
       <div class="ornament" aria-hidden="true">
         <span></span><svg viewBox="0 0 274 266"><use href="#mark"/></svg><span></span>
@@ -123,12 +123,12 @@
             <p>Check the checksum, then check that the archive was built by this repository's release workflow.</p>
 <pre><code>VERSION=v0.1.0
 TARGET=x86_64-unknown-linux-musl   <span class="c"># or aarch64-unknown-linux-musl</span>
-BASE=https://github.com/nullthrone/dns-proxy/releases/download/$VERSION
+BASE=https://github.com/t11z/dns-proxy/releases/download/$VERSION
 
 curl -LO "$BASE/dns-proxy-$VERSION-$TARGET.tar.gz"
 curl -LO "$BASE/SHA256SUMS"
 sha256sum --ignore-missing -c SHA256SUMS
-gh attestation verify "dns-proxy-$VERSION-$TARGET.tar.gz" --repo nullthrone/dns-proxy</code></pre>
+gh attestation verify "dns-proxy-$VERSION-$TARGET.tar.gz" --repo t11z/dns-proxy</code></pre>
           </div>
         </div>
         <div class="step">
@@ -196,7 +196,7 @@ addrs = ["1.1.1.1:443", "1.0.0.1:443"]</code></pre>
               <tr><td><code>[host_acl]</code></td><td>Refresh timing for <code>allow_hosts</code>. All optional.</td></tr>
             </tbody>
           </table>
-          <p class="table-note">The full reference with all defaults is <a href="https://github.com/nullthrone/dns-proxy/blob/main/config.example.toml">config.example.toml</a>.</p>
+          <p class="table-note">The full reference with all defaults is <a href="https://github.com/t11z/dns-proxy/blob/main/config.example.toml">config.example.toml</a>.</p>
         </div>
       </div>
     </section>
@@ -257,11 +257,11 @@ path = "/dns-query/&lt;token&gt;"</code></pre>
 
 <footer class="inverse site-footer">
   <div class="container">
-    <a class="brand" href="https://github.com/nullthrone" aria-label="Nullthrone on GitHub">
+    <a class="brand" href="https://github.com/t11z" aria-label="t11z on GitHub">
       <svg viewBox="0 0 274 266" aria-hidden="true"><use href="#mark"/></svg>
       <span class="caps wordmark">Nullthrone</span>
     </a>
-    <p>MIT license. <a href="https://github.com/nullthrone/dns-proxy">Source</a> · <a href="https://github.com/nullthrone/dns-proxy/releases">Releases</a> · <a href="https://github.com/nullthrone/dns-proxy/issues">Issues</a></p>
+    <p>MIT license. <a href="https://github.com/t11z/dns-proxy">Source</a> · <a href="https://github.com/t11z/dns-proxy/releases">Releases</a> · <a href="https://github.com/t11z/dns-proxy/issues">Issues</a></p>
   </div>
 </footer>
 </body>

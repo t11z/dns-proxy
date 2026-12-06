@@ -1,6 +1,6 @@
 [Unit]
 Description=dns-proxy (plain DNS, DoT, DoH)
-Documentation=https://github.com/nullthrone/dns-proxy
+Documentation=https://github.com/t11z/dns-proxy
 After=network-online.target
 Wants=network-online.target
 Before=nss-lookup.target
