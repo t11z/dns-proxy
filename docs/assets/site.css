@@ -1,5 +1,8 @@
-/* dns-proxy documentation page. Built strictly on the Nullthrone tokens in
-   nullthrone.css: square corners, hairline structure, brass used sparingly. */
+/* dns-proxy documentation page: layout on Deep Field.
+   assets/deepfield/ is an unchanged copy of t11z/deepfield dist/ (see its
+   version.json); the Pages workflow rejects any byte that differs from that
+   release. This file only arranges the page. Colours, spaces, radii and fonts
+   are Deep Field tokens or register variables. */
 
 *,
 *::before,
@@ -16,504 +19,243 @@ html {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
 }
 
-:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
+body.ts-canvas {
+  padding: 0;
 }
 
-.container {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 var(--container-pad);
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-5);
 }
 
 .skip {
   position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
   left: var(--space-4);
-  top: -100px;
-  padding: var(--space-2) var(--space-4);
-  background: var(--surface-card);
-  color: var(--text-body);
+  top: var(--space-4);
   z-index: 10;
 }
-.skip:focus {
-  top: var(--space-4);
-}
 
-/* ---------------------------------------------------------------- labels */
-
-.caps {
-  font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: var(--track-caps);
-  text-transform: uppercase;
-}
-
-.eyebrow {
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: var(--track-caps-wide);
-  text-transform: uppercase;
-  color: var(--text-accent);
-}
-
-/* ---------------------------------------------------------------- header + hero */
-
-.inverse {
-  background: var(--surface-inverse);
-  color: var(--text-inverse);
-}
-.inverse a {
-  color: var(--text-inverse);
-}
-
-.site-header .container {
-  height: 64px;
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+.ts-brand {
+  color: var(--ink);
   text-decoration: none;
 }
-.brand svg {
-  width: 26px;
-  height: auto;
-  flex: none;
-}
-.brand .wordmark {
-  font-size: 14px;
-  letter-spacing: var(--track-caps-wide);
-}
-.brand .product {
-  font-size: 11px;
-  color: var(--brass-400);
-  padding-left: var(--space-3);
-  border-left: 1px solid var(--ink-700);
+
+/* ------------------------------------------------------------ hero */
+
+.ts-hero {
+  border-bottom: 1px solid var(--line);
+  /* Copy lines up with the topbar and the sections below. */
+  padding-inline: max(var(--space-5), calc((100% - 1200px) / 2 + var(--space-5)));
 }
 
-.site-nav {
-  display: flex;
-  gap: var(--space-5);
-  margin-left: auto;
-}
-.site-nav a {
-  font-size: 11px;
-  color: var(--ink-300);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 2px;
-  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-}
-.site-nav a:hover {
-  color: var(--brass-400);
-  border-bottom-color: var(--brass-400);
+@media (max-width: 720px) {
+  .ts-hero {
+    padding-block: var(--space-8);
+  }
+  .ts-hero__title {
+    font-size: 44px;
+    line-height: 48px;
+  }
+  .ts-topbar__links,
+  .ts-hero__art {
+    display: none;
+  }
 }
 
-.hero {
-  border-top: 1px solid var(--ink-700);
-  padding: var(--space-9) 0 var(--space-8);
-  text-align: center;
-}
-.hero .eyebrow {
-  color: var(--brass-400);
-}
-.hero h1 {
-  font-size: var(--display-xl);
-  margin: var(--space-4) 0 var(--space-5);
-  animation: nt-fade-up var(--dur-med) var(--ease);
-}
-.hero .lead {
-  max-width: 640px;
-  margin: 0 auto;
-  font-size: var(--text-lg);
-  color: var(--ink-300);
-}
-.hero .actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-top: var(--space-6);
+/* Without scripts the scene shows its fallback: the glyph, right of the copy. */
+.ts-hero .ts-scene__fallback {
+  justify-items: end;
+  padding-right: 10%;
 }
 
-.ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: var(--space-7);
-}
-.ornament span {
-  width: 56px;
-  border-top: 1px solid var(--ink-500);
-}
-.ornament svg {
-  width: 22px;
-  height: auto;
-  margin: 0 var(--space-3);
+/* ------------------------------------------------------------ sections */
+
+.section {
+  padding-block: var(--space-12);
 }
 
-/* ---------------------------------------------------------------- buttons */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  height: var(--control-h-lg);
-  padding: 0 var(--space-5);
-  border: 1px solid transparent;
-  border-radius: var(--radius-0);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: var(--track-caps);
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-.btn-accent,
-.inverse .btn-accent {
-  background: var(--accent);
-  color: var(--paper);
-}
-.btn-accent:hover,
-.inverse .btn-accent:hover {
-  background: var(--accent-hover);
-  color: var(--paper);
-}
-.btn-accent:active {
-  background: var(--accent-active);
-}
-.btn-outline-inverse {
-  border-color: var(--text-inverse);
-}
-.inverse .btn-outline-inverse:hover {
-  background: var(--ink-900);
-  color: var(--text-inverse);
+.section-alt {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
 }
 
-/* ---------------------------------------------------------------- sections */
+.section h2 {
+  margin: var(--space-3) 0 var(--space-4);
+  font: var(--ts-title);
+  font-size: 30px;
+  line-height: 38px;
+  letter-spacing: var(--ts-title-ls);
+  color: var(--ink);
+}
 
-main section {
-  padding: var(--space-8) 0;
-  border-bottom: var(--line);
-}
-main section:last-child {
-  border-bottom: 0;
+.section p,
+.section li {
+  font: var(--ts-text);
 }
 
-.section-head {
-  margin-bottom: var(--space-6);
-}
-.section-head h2 {
-  font-size: var(--display-lg);
-  margin-top: var(--space-2);
-}
-.section-head p {
+.intro {
   max-width: 720px;
+  margin: 0 0 var(--space-8);
+  color: var(--ink-soft);
+}
+
+.note {
   margin: var(--space-4) 0 0;
-  color: var(--text-muted);
+  color: var(--muted);
 }
 
-.double-rule {
-  border-top: var(--line-strong);
-  margin: 0;
-}
-.double-rule::after {
-  content: "";
-  display: block;
-  border-top: var(--line-strong);
-  margin-top: 3px;
+.section .note {
+  font: var(--ts-small);
 }
 
-h3 {
-  font-size: var(--display-sm);
-  margin-bottom: var(--space-3);
+.ts-panel__body > p:first-child {
+  margin-top: 0;
 }
 
-p {
-  margin: 0 0 var(--space-4);
-}
+/* ------------------------------------------------------------ grids */
 
-ul.plain {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-ul.plain li {
-  padding: var(--space-2) 0;
-  border-top: var(--line);
-}
-ul.plain li:first-child {
-  border-top: 0;
-}
-
-.grid-3 {
+.cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-/* Columns divided by hairlines where structure matters. */
-.ruled-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: var(--line);
-}
-.ruled-2 > div {
-  padding: var(--space-5) var(--space-5) var(--space-5) 0;
-  border-bottom: var(--line);
-}
-.ruled-2 > div:nth-child(2n) {
-  padding-left: var(--space-5);
-  padding-right: 0;
-  border-left: var(--line);
-}
-.ruled-2 h3 {
-  font-size: var(--text-lg);
-}
-.ruled-2 p {
-  margin: 0;
-  color: var(--text-muted);
-}
-
-/* ---------------------------------------------------------------- card, badge, tag */
-
-.card {
-  background: var(--surface-card);
-  border: var(--line);
-  box-shadow: var(--shadow-1);
-  padding: var(--space-5);
-}
-.card .eyebrow {
-  font-size: 11px;
-  letter-spacing: var(--track-caps);
-  margin-bottom: var(--space-2);
-}
-.card h3 {
-  margin-bottom: var(--space-3);
-}
-.card ul.plain li {
-  font-size: var(--text-sm);
-}
-.card .note {
-  margin: var(--space-4) 0 0;
-  padding-top: var(--space-3);
-  border-top: var(--line);
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  height: 20px;
-  padding: 0 var(--space-2);
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: var(--track-caps);
-  text-transform: uppercase;
-  vertical-align: middle;
-}
-.badge-brass {
-  background: var(--brass-100);
-  color: var(--brass-700);
-  border: 1px solid var(--brass-400);
-}
-.badge-neutral {
-  background: var(--surface-inset);
-  color: var(--ink-700);
-  border: 1px solid var(--ink-300);
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
-  padding: 0 var(--space-2);
-  border: var(--line);
-  background: var(--paper-white);
-  color: var(--ink-700);
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-/* ---------------------------------------------------------------- steps + code */
-
-.steps {
-  counter-reset: step;
-  display: grid;
-  gap: var(--space-6);
-}
-.step {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: var(--space-4);
-}
-.step::before {
-  counter-increment: step;
-  content: counter(step, decimal-leading-zero);
-  font-family: var(--font-display);
-  font-size: var(--display-sm);
-  font-weight: 500;
-  color: var(--text-accent);
-  border-top: var(--line-strong);
-  padding-top: var(--space-2);
-}
-.step > div {
-  min-width: 0;
-  border-top: var(--line);
-  padding-top: var(--space-2);
-}
-.step p {
-  color: var(--text-muted);
-}
-
-pre {
-  margin: 0;
-  padding: var(--space-4) var(--space-5);
-  background: var(--surface-card);
-  border: var(--line);
-  font-size: var(--text-sm);
-  line-height: 1.7;
-  overflow-x: auto;
-}
-pre .c {
-  color: var(--text-muted);
-}
-code {
-  font-size: 0.92em;
-}
-p code,
-li code,
-td code {
-  padding: 1px 4px;
-  background: var(--surface-inset);
-}
-
-/* ---------------------------------------------------------------- table */
-
-.table-wrap {
-  overflow-x: auto;
-  border-top: var(--line-strong);
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--text-sm);
-}
-th {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: var(--track-caps);
-  text-transform: uppercase;
-  color: var(--text-muted);
-  text-align: left;
-  padding: var(--space-3) var(--space-4) var(--space-3) 0;
-  border-bottom: var(--line);
-}
-td {
-  vertical-align: top;
-  padding: var(--space-3) var(--space-4) var(--space-3) 0;
-  border-bottom: var(--line);
-}
-td:first-child {
-  white-space: nowrap;
-}
-
-.table-note {
-  margin: var(--space-4) 0 0;
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-}
-
-.span-2 {
-  grid-column: span 2;
+  gap: var(--ts-gap);
 }
 
 .split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: var(--space-6);
   align-items: start;
 }
 
-/* ---------------------------------------------------------------- footer */
-
-.site-footer .container {
-  padding-top: var(--space-7);
-  padding-bottom: var(--space-7);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-5);
-}
-.site-footer p {
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--ink-300);
-}
-
-/* ---------------------------------------------------------------- narrow screens */
-
-@media (max-width: 860px) {
-  .grid-3,
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .split {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .span-2 {
-    grid-column: auto;
-  }
-  .ruled-2 {
-    grid-template-columns: 1fr;
-  }
-  .ruled-2 > div,
-  .ruled-2 > div:nth-child(2n) {
-    padding: var(--space-4) 0;
-    border-left: 0;
+  .split--wide {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 }
 
-@media (max-width: 640px) {
-  :root {
-    --container-pad: var(--space-4);
-  }
-  .site-nav a:not(.keep) {
-    display: none;
-  }
-  .brand .product {
-    display: none;
-  }
-  .hero {
-    padding: var(--space-8) 0 var(--space-7);
-  }
-  .hero h1 {
-    font-size: var(--display-lg);
-  }
-  .section-head h2 {
-    font-size: var(--display-md);
-  }
+/* ------------------------------------------------------------ lists */
+
+.ticks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.section .ticks li {
+  position: relative;
+  padding-left: var(--space-5);
+  font: var(--ts-small);
+  color: var(--ink-soft);
+}
+
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+/* Excluded features: hollow ring instead of a filled dot. */
+.ticks--off li::before {
+  background: none;
+  border: 1px solid var(--muted);
+}
+
+.ts-panel .ticks + .ts-callout {
+  margin-top: var(--space-5);
+}
+
+/* ------------------------------------------------------------ install */
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-8);
+}
+
+.step > *,
+.split > *,
+.cards > * {
+  min-width: 0;
+}
+
+.step {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
   .step {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-8);
   }
-  .step > div {
-    border-top: 0;
+}
+
+.ts-code pre {
+  overflow-x: auto;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+/* ------------------------------------------------------------ security */
+
+.props {
+  display: grid;
+  gap: 0 var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.props > div {
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.props h3 {
+  margin: 0 0 var(--space-2);
+  font: var(--ts-label);
+  letter-spacing: var(--ts-label-ls);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.props p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 720px) {
+  .props {
+    grid-template-columns: 1fr 1fr;
   }
+}
+
+/* The key reference wraps; Deep Field tables keep cells on one line. */
+.keys td {
+  white-space: normal;
+  vertical-align: top;
+  padding-block: var(--space-3);
+  line-height: 26px;
 }
