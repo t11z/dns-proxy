@@ -28,6 +28,21 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Check the Deep Field copy against its release
+        # docs/assets/deepfield/ must equal dist/ (and the inline marks) of
+        # the t11z/deepfield tag named in its version.json, byte for byte: dist/,
+        # the inline marks, the standalone scene and the three.js it runs on.
+        run: |
+          set -euo pipefail
+          v=$(jq -r .version docs/assets/deepfield/version.json)
+          git clone --quiet --depth 1 --branch "v$v" https://github.com/t11z/deepfield.git "$RUNNER_TEMP/deepfield"
+          ref="$RUNNER_TEMP/ref"
+          mkdir -p "$ref"
+          cp -r "$RUNNER_TEMP/deepfield/dist/tokens.css" "$RUNNER_TEMP/deepfield/dist/bundle.css" \
+            "$RUNNER_TEMP/deepfield/dist/version.json" "$RUNNER_TEMP/deepfield/dist/fonts" \
+            "$RUNNER_TEMP/deepfield/source/inline/mark.svg" "$RUNNER_TEMP/deepfield/source/inline/mark-small.svg" \
+            "$RUNNER_TEMP/deepfield/source/standalone/scene.js" "$RUNNER_TEMP/deepfield/reference/_runtime/three.min.js" "$ref/"
+          diff -r "$ref" docs/assets/deepfield
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

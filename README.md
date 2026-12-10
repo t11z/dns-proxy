@@ -69,7 +69,7 @@ The merge creates the `vX.Y.Z` tag and the GitHub release, then the [release wor
 
 release-please needs *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*. A manually pushed tag still runs the release workflow and creates the release itself; a tag with a suffix (e.g. `v0.2.0-rc.1`) then becomes a pre-release.
 
-The documentation site lives in [`docs/`](docs/). It is deployed by the [Pages workflow](.github/workflows/pages.yml) on pushes to `main`. This requires *Settings → Pages → Source: GitHub Actions*. Its styling uses the Nullthrone design system tokens, vendored in `docs/assets/nullthrone.css`.
+The documentation site lives in [`docs/`](docs/). It is deployed by the [Pages workflow](.github/workflows/pages.yml) on pushes to `main`. This requires *Settings → Pages → Source: GitHub Actions*. It uses the Deep Field design system: `docs/assets/deepfield/` is an unchanged copy of a [t11z/deepfield](https://github.com/t11z/deepfield) release, and the workflow fails if it differs from the tag named in its `version.json`. To update, copy `dist/tokens.css`, `dist/bundle.css`, `dist/version.json`, `dist/fonts/` `source/inline/mark*.svg`, `source/standalone/scene.js` and `reference/_runtime/three.min.js` from the new tag.
 
 ## Configure
 
